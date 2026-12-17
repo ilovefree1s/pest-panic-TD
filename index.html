@@ -727,7 +727,7 @@ body:has(#shinies:not([hidden])) #tray,body:has(#settings:not([hidden])) #tray,b
     <div id="belt" class="off" aria-live="polite"><button id="beltX" type="button" aria-label="Hide next wave">✕</button><div class="bh"><small>Next · <em id="beltT"></em></small><b id="beltW">Wave 1</b></div><div class="trk" id="beltRow"></div></div>
     <div id="stageTag" hidden></div>
     <div id="goldFlash" aria-hidden="true"></div>
-    <div id="ver" data-b="751">v1.249</div>
+    <div id="ver" data-b="752">v1.250</div>
     <div id="vign"></div>
     <div id="hurt"></div>
     <div id="hud" hidden>
@@ -763,7 +763,7 @@ body:has(#shinies:not([hidden])) #tray,body:has(#settings:not([hidden])) #tray,b
         <button type="button" id="updPill" hidden><b>Update ready</b><small>Tap to get it</small></button>
       <button class="btn" id="resumeT" type="button" hidden><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="#0b3d06" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="tt">Resume<small id="resumeS"></small></span></button>
       <div class="tmain">
-        <button class="btn soloBtn" id="soloT" type="button"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg></span><span class="tt">Solo <small>12 houses · 25 waves each</small></span></button>
+        <button class="btn soloBtn" id="soloT" type="button"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg></span><span class="tt">Solo <small>20 houses · earn stars to unlock more</small></span></button>
         <button class="btn dailyBtn" id="dailyT" type="button"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="currentColor"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#5a1a7a" opacity=".55"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 12.2l1.2 2.5 2.7.3-2 1.8.6 2.6-2.5-1.4-2.5 1.4.6-2.6-2-1.8 2.7-.3z" fill="#5a1a7a"/></svg></span><span class="tt">Daily Kitchen <small>new map every day · leaderboard</small></span></button>
         <button class="btn teamBtn" id="onlineT" type="button"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6" fill="currentColor"/><circle cx="17" cy="9" r="3" fill="currentColor"/><path d="M2 20c0-4 3.2-6.5 7-6.5s7 2.5 7 6.5zM15 20c0-2.2-.6-4-1.8-5.4 1-.5 2.1-.8 3.3-.8 3.1 0 5.5 2.1 5.5 6.2z" fill="currentColor"/></svg></span><span class="tt">Online <small>play with real people</small></span></button>
       </div>
@@ -793,7 +793,7 @@ body:has(#shinies:not([hidden])) #tray,body:has(#settings:not([hidden])) #tray,b
       <p class="lsub">Pick a house. Save more cake to earn stars, and stars unlock new houses.</p>
       <div class="starTot" id="starTot"></div>
       <div class="lvls" id="lvls"></div>
-      <p class="hint">Pick a tool below to see its range, then place it on the floor beside the trail. 25 waves, with a boss every 5th.</p>
+      <p class="hint">Pick a tool below to see its range, then place it on the floor beside the trail. A boss every 5th wave. Level 1 is 10 waves, the rest are 25.</p>
       <h3 class="lhead2">Play with the AI</h3>
       <div class="aimodes"><button class="btn teamBtn" id="aiTeamT" type="button">Team Kitchen <small>you + an AI teammate</small></button><button class="btn vsBtn" id="aiVsT" type="button">Bug Battle <small>you vs the AI</small></button></div>
       <button class="btn dark" id="soloBack" type="button">Back</button>
@@ -1124,7 +1124,7 @@ LEVELS[18] = { ...LEVELS[12], bossMul: null, bossMulW: null, bugMulW: null, bugM
 // the solo boss lineup: waves 5, 10, 15 and 20 each bring a different boss, and every level's finale is led by its own
 // signature boss (12 bosses, 12 levels), with escorts that haven't shown up earlier in that level
 { const LINEUP = {
-    8:  [['ghop'], ['widow'], ['gant'], ['hornet'], ['queen', 'herc']],             // Level 1  Cafeteria: Roach King
+    8:  [['ghop'], ['queen']],                                                       // Level 1  Cafeteria: 10 waves, Giant Grasshopper at 5, Roach King finale at 10
     0:  [['queen'], ['widow'], ['herc'], ['hornet'], ['gant', 'gbed']],             // Level 2  Grandma's: Ant Queen
     1:  [['queen'], ['gant'], ['hornet'], ['herc'], ['widow', 'gfly']],             // Level 3  Suburban: Black Widow
     2:  [['queen'], ['widow'], ['gant'], ['herc'], ['hornet', 'gfly']],             // Level 4  Retro Diner: Hornet Queen
@@ -1136,6 +1136,8 @@ LEVELS[18] = { ...LEVELS[12], bossMul: null, bossMulW: null, bugMulW: null, bugM
     12: [['gmantis'], ['gbed'], ['gcenti'], ['gstink'], ['gmoth', 'ghop', 'herc']], // Level 10 Haunted House: Giant Moth
   };
   for (const k in LINEUP) LEVELS[k].bosses = LINEUP[k];
+  LEVELS[8].waves = 10;   // Level 1 is a short first game: 10 waves instead of 25
+  LEVELS[8].bossesVs = [['ghop'], ['widow'], ['gant'], ['hornet'], ['queen', 'herc']];   // multiplayer on this house keeps its full 25-wave lineup
   LEVELS[17].bossMulW = { ...(LEVELS[17].bossMulW || {}), 5: { gant: 0.8 } };   // Level 11 Farmhouse: wave 5 Ant Queen 20% less health
   LEVELS[18].bossMulW = { ...(LEVELS[18].bossMulW || {}), 5: { gbed: 0.95 }, 10: { gfly: 0.455 }, 20: { '*': 0.9 }, 25: { '*': 0.9 } };
   LEVELS[18].bugMulAfter = [15, 0.88];   // Level 12 Last Stand: from wave 16 on every bug has 12% less health, the wave 20 and 25 bosses 10% less   // Level 12 Last Stand: wave 5 Bed Bug Mother 5% less health, wave 10 Giant Housefly 35% less, then another 30% (0.65*0.7)
@@ -1184,11 +1186,13 @@ const CAMPAIGN = 5, TEAM0 = 5, TEAM_MAPS = [5, 6, 7, 13, 14, 15, 16], TEAMN = TE
 const teamNext = lv => { const k = TEAM_MAPS.indexOf(lv); return k >= 0 && k < TEAM_MAPS.length - 1 ? TEAM_MAPS[k + 1] : null; };
 // the solo houses in play order (the last five come after the team maps in the list)
 const SOLO = [8, 0, 1, 20, 2, 3, 21, 4, 9, 22, 10, 23, 11, 24, 12, 25, 17, 26, 27, 18];   /* the 20 houses in play order: School Cafeteria opens the game, Castle Kitchen ends it */
+let MAXW = 25;   // waves in the level being played (set by loadLevel and startGame)
+function levelW(lv) { return (LEVELS[lv] && LEVELS[lv].waves) || 25; }   // Level 1 is 10 waves, the rest 25
 const SOLO_V1 = [8, 0, 1, 2, 3, 4, 9, 10, 11, 12, 17, 18];   /* the first twelve (the Daily Kitchen's looks are drawn from these, so past days stay the same) */
 const soloNum = lv => SOLO.indexOf(lv) + 1, soloNext = lv => { const i = SOLO.indexOf(lv); return i >= 0 && i < SOLO.length - 1 ? SOLO[i + 1] : null; };
 let TEAM_LV = TEAM0;
 const TEAM_ALL_OPEN = true;   // testing: every Team Kitchen map is open (set to false to bring back the unlock order)
-function teamUnlocked(lv) { const k = TEAM_MAPS.indexOf(lv); return TEAM_ALL_OPEN || k <= 0 || loadBest(TEAM_MAPS[k - 1]) >= MAXW; }
+function teamUnlocked(lv) { const k = TEAM_MAPS.indexOf(lv); return TEAM_ALL_OPEN || k <= 0 || loadBest(TEAM_MAPS[k - 1]) >= levelW(TEAM_MAPS[k - 1]); }
 // every level is a different house with its own kitchen
 const HOUSES = [
   { name: "Grandma's Kitchen", bg: '#16110d',
@@ -1660,6 +1664,7 @@ function setBoard(i) {
   setCorners(); requestAnimationFrame(resize);
 }
 function loadLevel(i) {
+  MAXW = levelW(i);
   setBoard(i);
   LV = i; ROUTES = LEVELS[i].routes.map(buildRoute); PATH.clear();
   LONG_R = ROUTES.reduce((m, R, k) => R.len > ROUTES[m].len ? k : m, 0);
@@ -5947,7 +5952,7 @@ const BOSS_HP20 = { queen: 1.556, widow: 0.7, hornet: 0.632, ghop: 0.7, gcenti: 
 const bossHpAll = t => bossHp(t) * (BT[t].segs || 1);
 function vsBossPlan() {   /* Bug Battle: bosses turn up on random waves instead of every 5th. Both players get the same plan (seeded by the kitchen and the day), it changes day to day */
   const key = LV + '|' + new Date().toISOString().slice(0, 10); if (S.vs.bp && S.vs.bp.key === key) return S.vs.bp.plan;
-  let h = 7; for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const r = rng(h), BL = ((LEVELS[LV] && LEVELS[LV].bosses) || [['queen'], ['widow'], ['hornet'], ['hornet', 'widow', 'queen']]), pool = [...new Set(BL.flat())], plan = {};
+  let h = 7; for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const r = rng(h), BL = ((LEVELS[LV] && (LEVELS[LV].bossesVs || LEVELS[LV].bosses)) || [['queen'], ['widow'], ['hornet'], ['hornet', 'widow', 'queen']]), pool = [...new Set(BL.flat())], plan = {};
   const n = 4 + Math.floor(r() * 3), picks = []; let tries = 0;
   while (picks.length < n && tries++ < 200) { const w = 4 + Math.floor(r() * 20); if (w < MAXW && !picks.some(p => Math.abs(p - w) < 2)) picks.push(w); }   // waves 4-23, never two boss waves in a row
   picks.sort((a, b) => a - b).forEach((w, i) => { const k = w >= 15 && r() < 0.4 ? 2 : 1, out = []; for (let j = 0; j < k; j++) out.push(pool[Math.floor(r() * pool.length)]); plan[w] = out; });   // later ones can bring two
@@ -5969,19 +5974,19 @@ function bossesFor(n) {
   }
   if (n % 5) return [];
   const EL = [['ghop'], ['gcenti'], ['gstink'], ['gmoth'], ['gmantis'], ['queen', 'widow', 'hornet']];
-  const lap = (LEVELS[LV] && (LEVELS[LV].bosses || LEVELS[LV].team)) ? BL[(n / 5 - 1) % 4] : EL[(n / 5 - 5) % EL.length], extra = Math.floor((n - MAXW) / 20);
+  const lap = (LEVELS[LV] && (LEVELS[LV].bosses || LEVELS[LV].team)) ? BL[(n / 5 - 1) % Math.min(4, BL.length)] : EL[(n / 5 - 5) % EL.length], extra = Math.floor((n - MAXW) / 20);
   const out = []; for (let i = 0; i <= extra; i++) out.push(...lap); return out;
 }
 function vsBossK(t) {   /* Bug Battle: a boss that shows up earlier or later than its usual wave is scaled to that wave's toughness */
-  if (!S || !S.vs || !S.wave || S.wave > MAXW) return 1; const BL = (LEVELS[LV] && LEVELS[LV].bosses) || [['queen'], ['widow'], ['hornet'], ['hornet', 'widow', 'queen']], i = BL.findIndex(g => g.includes(t)), dw = i < 0 ? 15 : Math.min(20, (i + 1) * 5);
+  if (!S || !S.vs || !S.wave || S.wave > MAXW) return 1; const BL = (LEVELS[LV] && (LEVELS[LV].bossesVs || LEVELS[LV].bosses)) || [['queen'], ['widow'], ['hornet'], ['hornet', 'widow', 'queen']], i = BL.findIndex(g => g.includes(t)), dw = i < 0 ? 15 : Math.min(20, (i + 1) * 5);
   return S.wave === MAXW ? 1 : Math.max(0.35, Math.min(1.8, hpCurve(S.wave) / hpCurve(dw)));
 }
 function bossHp(t) { return Math.round(vsBossK(t) * BT[t].hp * ((LEVELS[LV] && LEVELS[LV].bossHp) || 1) * ((LEVELS[LV] && LEVELS[LV].bossMul && LEVELS[LV].bossMul[t]) || 1) * ((LEVELS[LV] && LEVELS[LV].bossMulW && S && LEVELS[LV].bossMulW[S.wave] && (LEVELS[LV].bossMulW[S.wave][t] || LEVELS[LV].bossMulW[S.wave]['*'])) || 1) * S.hpMul * (S.trio && S.mode === 'play' ? (BOSS_HP20[t] || 0.7) : 1) * (S.vs || (LEVELS[LV] && LEVELS[LV].team) ? 0.95 : 1) * (S.trio && LEVELS[LV] && LEVELS[LV].team ? 0.95 : 1) * (LEVELS[LV] && LEVELS[LV].team && S.wave === 5 ? 1 / 1.2 : 1) * lateRamp(S.mode === 'play' ? S.wave : 0) * (S.wave === 5 ? 0.7225 : 1)); }   // bosses climb 5% a wave after wave 5 too; the first boss (wave 5) is 15% + 15% softer so it can be beaten without a wall of magnifying glasses   // (the wave 5 boss skips the Team Kitchen +20%)   // bosses are 5% softer in Bug Battle and Team Kitchen
-const MAXW = 25;
+const CURVE_W = 25;   // the toughness curve is built on 25 waves, whatever a level's length
 const LATE_RAMP = 1.05;   // after wave 5, regular bugs and bosses get 5% tougher every wave (stacking). Beetle shells are not affected
-const lateRamp = w => w > 5 ? LATE_RAMP ** (Math.min(w, MAXW) - 5) : 1;   // (endless keeps its own climb past wave 25)
+const lateRamp = w => w > 5 ? LATE_RAMP ** (Math.min(w, CURVE_W) - 5) : 1;   // (endless keeps its own climb past wave 25)
 // bug toughness by wave: climbs fast to wave 20, then +7% a wave through the last five
-function hpCurve(w) { const a = Math.min(w, 20) - 1; return (1 + 0.17 * a + 0.011 * a * a) * (w > 20 ? 1 + 0.07 * (Math.min(w, MAXW) - 20) : 1); }
+function hpCurve(w) { const a = Math.min(w, 20) - 1; return (1 + 0.17 * a + 0.011 * a * a) * (w > 20 ? 1 + 0.07 * (Math.min(w, CURVE_W) - 20) : 1); }
 const FLY_K = { 8: 0.55, 0: 0.62, 1: 0.88 };   // share of flies kept on Levels 1-3, so flyers grow level by level up to ~40% at the Retro Diner (Level 4)
 function makeWave(n, sh = 0) {
   const team = LEVELS[LV] && LEVELS[LV].team, r = rng(n * 131 + 7 + sh * 977), q = [], cnt = Math.round((8 + Math.floor(n * 2.2)) * (team ? 1.6 : 1)), pool = ['ant'], u = n + sh;
@@ -6017,8 +6022,8 @@ const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
    A house you've already beaten stays open. Secret code OPENHOUSE (Settings > Backup) opens every house for testing. */
 const STAR_NEED = SOLO.map((lv, i) => i === 0 ? 0 : i === 1 ? 1 : i === 2 ? 3 : 2 * i - 2);
 const soloAllOpen = () => { try { return localStorage.getItem('ppd-allopen') === '1'; } catch (e) { return false; } };
-function totalStars() { let n = 0; for (const lv of SOLO) if (loadBest(lv) >= MAXW) n += Math.max(1, Math.min(3, loadNum(starKey(lv)))); return n; }
-function unlocked(lv) { const i = SOLO.indexOf(lv); return i <= 0 || soloAllOpen() || loadBest(lv) >= MAXW || totalStars() >= STAR_NEED[i]; }
+function totalStars() { let n = 0; for (const lv of SOLO) if (loadBest(lv) >= levelW(lv)) n += Math.max(1, Math.min(3, loadNum(starKey(lv)))); return n; }
+function unlocked(lv) { const i = SOLO.indexOf(lv); return i <= 0 || soloAllOpen() || loadBest(lv) >= levelW(lv) || totalStars() >= STAR_NEED[i]; }
 
 let S = null;
 function newState(mode) {
@@ -6999,8 +7004,8 @@ function moodAt(p) {
 }
 function syncMood(dt) {
   const play = S && (S.mode === 'play' || S.mode === 'over') && !(S.vs && S.vs.v22) && S.mode !== 'build';
-  const DARK_MAX = 19.6 / (MAXW - 1);   /* the darkest it gets is how wave 20 used to look, reached at wave 25 */
-  const p0 = play ? clamp(((S.wave || 1) - 1 + (S.active ? 0.6 : 0)) / (MAXW - 0.4), 0, 1) * DARK_MAX : 0.35, p = play && TWX('lights') ? Math.max(p0, DARK_MAX * 0.95) : p0;   /* Lights Out: dark from the start */   /* title screen and builder: plain daylight */
+  const DARK_MAX = 19.6 / (CURVE_W - 1);   /* the darkest it gets is how wave 20 used to look, reached at wave 25 */
+  const p0 = play ? clamp(((S.wave || 1) - 1 + (S.active ? 0.6 : 0)) / (CURVE_W - 0.4), 0, 1) * DARK_MAX : 0.35, p = play && TWX('lights') ? Math.max(p0, DARK_MAX * 0.95) : p0;   /* Lights Out: dark from the start */   /* title screen and builder: plain daylight */
   const tg = moodAt(p), k = MOOD.cur ? Math.min(1, dt * 0.6) : 1;
   if (!MOOD.cur) MOOD.cur = tg; else for (const key in tg) { const c = MOOD.cur[key], v = tg[key]; if (Array.isArray(v)) for (let i = 0; i < v.length; i++) c[i] += (v[i] - c[i]) * k; else MOOD.cur[key] = c + (v - c) * k; }
   const m = MOOD.cur;
@@ -8215,7 +8220,7 @@ function toTitle() {
   SOLO.forEach((lv, i) => {
     const L = LEVELS[lv], b = loadBest(lv), el = $('best' + lv);
     const st = loadNum(starKey(lv)), en = loadNum(endKey(lv));
-    el.innerHTML = !unlocked(lv) ? `<span class="lneed">🔒 Needs ★ ${STAR_NEED[i]}</span>` : b >= MAXW ? `<span class="lstars">${starStr(Math.max(1, st))}</span>${en > MAXW ? `<span class="lend">Endless best: wave ${en}</span>` : ''}` : b ? 'Best: wave ' + b : L.sub;
+    el.innerHTML = !unlocked(lv) ? `<span class="lneed">🔒 Needs ★ ${STAR_NEED[i]}</span>` : b >= levelW(lv) ? `<span class="lstars">${starStr(Math.max(1, st))}</span>${en > levelW(lv) ? `<span class="lend">Endless best: wave ${en}</span>` : ''}` : b ? 'Best: wave ' + b : L.sub;
     $(i ? 'play' + (i + 1) : 'play').disabled = !unlocked(lv);
   });
   requestAnimationFrame(resize);
@@ -8289,6 +8294,7 @@ function startGame(lv = LV, net = null, aiDiff = 1) {
   setCake(20);
   $('title').hidden = true; $('solo').hidden = true; $('over').hidden = true; $('paused').hidden = true; $('hud').hidden = false; $('tray').hidden = false;
   $('bSpeed').textContent = '1×'; $('bSpeed').classList.remove('on');
+  MAXW = net ? 25 : levelW(lv);   // multiplayer is always 25 waves
   $('waveMax').textContent = '/' + MAXW;
   syncTray(); syncHud(); showBelt();
   $('peek').querySelector('b').textContent = S.vs && S.vs.bot ? 'AI\'s kitchen' : 'Friend\'s kitchen';
@@ -9961,7 +9967,7 @@ function achWin() {
   if (used.size && [...used].every(t => t === 'swat')) ACH.unlock('swatonly');
   if ((S.built || 0) <= 6) ACH.unlock('thrifty');
   if (LV === 17) ACH.unlock('lv11'); if (LV === 18) ACH.unlock('lv12');
-  if (SOLO.every(i => i === LV || loadBest(i) >= MAXW)) ACH.unlock('allwin');
+  if (SOLO.every(i => i === LV || loadBest(i) >= levelW(i))) ACH.unlock('allwin');
   if (SOLO.every(i => (i === LV ? starsFor(S.lives) : loadNum(starKey(i))) >= 3)) ACH.unlock('allstar');
 }
 function renderAch() {
