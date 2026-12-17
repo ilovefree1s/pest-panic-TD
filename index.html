@@ -727,7 +727,7 @@ body:has(#shinies:not([hidden])) #tray,body:has(#settings:not([hidden])) #tray,b
     <div id="belt" class="off" aria-live="polite"><button id="beltX" type="button" aria-label="Hide next wave">✕</button><div class="bh"><small>Next · <em id="beltT"></em></small><b id="beltW">Wave 1</b></div><div class="trk" id="beltRow"></div></div>
     <div id="stageTag" hidden></div>
     <div id="goldFlash" aria-hidden="true"></div>
-    <div id="ver" data-b="752">v1.250</div>
+    <div id="ver" data-b="753">v1.251</div>
     <div id="vign"></div>
     <div id="hurt"></div>
     <div id="hud" hidden>
@@ -793,7 +793,7 @@ body:has(#shinies:not([hidden])) #tray,body:has(#settings:not([hidden])) #tray,b
       <p class="lsub">Pick a house. Save more cake to earn stars, and stars unlock new houses.</p>
       <div class="starTot" id="starTot"></div>
       <div class="lvls" id="lvls"></div>
-      <p class="hint">Pick a tool below to see its range, then place it on the floor beside the trail. A boss every 5th wave. Level 1 is 10 waves, the rest are 25.</p>
+      <p class="hint">Pick a tool below to see its range, then place it on the floor beside the trail. A boss every 5th wave. The first houses are short (10 to 20 waves), the rest are 25.</p>
       <h3 class="lhead2">Play with the AI</h3>
       <div class="aimodes"><button class="btn teamBtn" id="aiTeamT" type="button">Team Kitchen <small>you + an AI teammate</small></button><button class="btn vsBtn" id="aiVsT" type="button">Bug Battle <small>you vs the AI</small></button></div>
       <button class="btn dark" id="soloBack" type="button">Back</button>
@@ -1663,6 +1663,8 @@ function setBoard(i) {
   Object.assign(sun.shadow.camera, { left: -BOARD.ex - 9, right: BOARD.ex + 9 }); sun.shadow.camera.updateProjectionMatrix();
   setCorners(); requestAnimationFrame(resize);
 }
+/* level lengths in the solo story: Level 1 10 waves, Levels 2-3 15, Levels 4-5 20, the rest 25 (multiplayer is always 25) */
+for (const [lv, w] of [[0, 15], [1, 15], [20, 20], [2, 20]]) LEVELS[lv].waves = w;
 function loadLevel(i) {
   MAXW = levelW(i);
   setBoard(i);
@@ -9800,7 +9802,7 @@ function bldUi() {
   bldDraw();
 }
 function openBuilder() {
-  if (BLD.idx < 0) { BLD.idx = LEVELS.length; LEVELS.push({ ...LEVELS[0], name: 'My Trail' }); HOUSES[BLD.idx] = HOUSES[0]; PROP_LAYOUT[BLD.idx] = PROP_LAYOUT[0]; bldLoadSaved(); }
+  if (BLD.idx < 0) { BLD.idx = LEVELS.length; LEVELS.push({ ...LEVELS[0], waves: null, name: 'My Trail' }); HOUSES[BLD.idx] = HOUSES[0]; PROP_LAYOUT[BLD.idx] = PROP_LAYOUT[0]; bldLoadSaved(); }
   for (const id of ['title', 'settings', 'solo', 'lobby', 'over', 'paused', 'hud', 'tray', 'tip']) { const e = $(id); if (e) e.hidden = true; }
   hideBelt(); clearBoard(); S = newState('build'); EXT.visible = false; EXT2.visible = false;
   $('bld').hidden = false; bldUi(); bldMsg(BLD.trails.length ? '' : 'Tap a tile to put a bug door there: edge tiles make a wall door, other tiles a hole in the floor.');
