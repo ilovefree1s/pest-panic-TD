@@ -727,7 +727,7 @@ body:has(#shinies:not([hidden])) #tray,body:has(#settings:not([hidden])) #tray,b
     <div id="belt" class="off" aria-live="polite"><button id="beltX" type="button" aria-label="Hide next wave">✕</button><div class="bh"><small>Next · <em id="beltT"></em></small><b id="beltW">Wave 1</b></div><div class="trk" id="beltRow"></div></div>
     <div id="stageTag" hidden></div>
     <div id="goldFlash" aria-hidden="true"></div>
-    <div id="ver" data-b="750">v1.248</div>
+    <div id="ver" data-b="751">v1.249</div>
     <div id="vign"></div>
     <div id="hurt"></div>
     <div id="hud" hidden>
@@ -7610,6 +7610,7 @@ function tapSleepingCat(e) {   /* tapping the cat asleep on his bed opens the Pe
   const r = canvas.getBoundingClientRect();
   ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
   if (!ray.intersectObject(CATBED.g, true).length) return false;
+  if (toolLocked('cat')) { banner('Zzz…', 'The house cat wakes up at Level ' + (UNLOCK_AT.cat + 1), false, 1800); SND.play('tap'); return true; }   /* locked: no Pets tab yet, so switching to it left the shop empty */
   if (S.pick) unpick(); setTab('pets'); showToolCard('cat');
   const tile = document.querySelector('.tc[data-t="cat"]'); if (tile) { tile.scrollIntoView({ block: 'nearest', inline: 'nearest' }); tile.classList.add('tut-hi'); setTimeout(() => tile.classList.remove('tut-hi'), 2500); }
   return true;
@@ -7789,7 +7790,7 @@ function renderShop() {
   if (S) for (const el of shop.children) if (el.dataset.t) el.classList.toggle('poor', S.money < elCost(el));   /* freshly drawn tiles: grey out what you can't afford right away, not only when your coins change */
   requestAnimationFrame(syncMore);
 }
-function setTab(t) { if (shopTab === t) return; shopTab = t; if (S && S.mode === 'play') { S.placing = null; S.prev = null; if (S.pick) unpick(); }   /* switching tabs drops whatever tool was picked */ shop.scrollTop = 0; shop.scrollLeft = 0; renderShop(); if (S) syncTray(); }
+function setTab(t) { const tb = document.querySelector('.stabs [data-tab="' + t + '"]'); if (tb && tb.hidden) t = 'tools';   /* never land on a hidden tab (empty shop) */ if (shopTab === t) return; shopTab = t; if (S && S.mode === 'play') { S.placing = null; S.prev = null; if (S.pick) unpick(); }   /* switching tabs drops whatever tool was picked */ shop.scrollTop = 0; shop.scrollLeft = 0; renderShop(); if (S) syncTray(); }
 // little arrow that shows when more tools are hidden off the end of the tray
 function syncMore() {
   const w = $('shopWrap'); if (!w) return;
